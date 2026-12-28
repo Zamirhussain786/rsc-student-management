@@ -1,2 +1,109 @@
-# index.html
-Student Management System for Sindh Rising Star Coaching Center, Nawab Shah, Sindh, Pakistan.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b68">
+<title>RSC | Student Management</title>
+<style>
+:root{--navy:#173b68;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#68758a;--line:#e2e8f0;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;gap:12px}
+.logo{background:white;color:var(--navy);font-weight:900;border-radius:12px;padding:10px;font-size:18px}header h1{font-size:17px;margin:0}header p{margin:2px 0 0;color:#d8e7fa;font-size:12px}
+main{max-width:1100px;margin:20px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #1b365408}
+h2{font-size:20px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}.tabs button{white-space:nowrap}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#eaf0f8;color:var(--navy)}button.danger{background:#b42318}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white;font:inherit}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7f9fc;border:1px solid var(--line);padding:14px;border-radius:12px}.stat strong{display:block;font-size:23px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+.tablewrap{overflow:auto}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;background:#edf7f0;color:#126438;margin:12px 0}.error{background:#fff0ef;color:#a1261b}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:650px){.grid,.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}header{padding:14px}.hide-mobile{display:none}}
+@media(max-width:420px){.grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">RSC</div><div><h1>SINDH RISING STAR</h1><p>COACHING CENTER · STUDENT MANAGEMENT</p></div></header>
+<main>
+<section id="login" class="panel">
+<h2>Administrator Login</h2><p class="muted">Sign in with the administrator email and password created in Firebase Authentication.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Administrator email">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<div class="row" style="margin-top:14px"><button id="loginBtn">Sign in</button><span id="loginMsg" class="muted"></span></div>
+</section>
+<section id="app" class="hidden">
+<div class="row panel"><div><strong id="welcome">Administrator</strong><div class="muted">RSC management dashboard</div></div><button id="logout" class="secondary">Sign out</button></div>
+<nav class="tabs">
+<button data-tab="dashboard">Dashboard</button><button class="secondary" data-tab="students">Students</button><button class="secondary" data-tab="fees">Fees</button><button class="secondary" data-tab="attendance">Attendance</button><button class="secondary" data-tab="exams">Examinations</button>
+</nav>
+<div id="msg"></div>
+<section id="dashboard" class="panel view"><h2>Dashboard</h2><div class="stats"><div class="stat">Students<strong id="studentCount">0</strong></div><div class="stat">Fee entries<strong id="feeCount">0</strong></div><div class="stat">Payments recorded<strong id="feeTotal">Rs. 0</strong></div></div><p class="muted">Figures update from your Firebase records.</p></section>
+<section id="students" class="panel view hidden"><h2>Register student</h2>
+<div class="grid"><div><label>Student full name *</label><input id="sName"></div><div><label>Father's name *</label><input id="sFather"></div><div><label>Class *</label><select id="sClass"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></select></div><div><label>Admission date</label><input id="sDate" type="date"></div><div><label>Parent contact</label><input id="sPhone" type="tel"></div><div><label>Address</label><input id="sAddress"></div></div>
+<button id="addStudent" style="margin-top:14px">Save student</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row"><h2 style="margin:0">Student records</h2><input id="studentSearch" style="max-width:260px" placeholder="Search name or admission no."></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Father</th><th>Class</th><th>Phone</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
+<section id="fees" class="panel view hidden"><h2>Record fee payment</h2><div class="grid"><div><label>Student *</label><select id="fStudent"></select></div><div><label>Fee type</label><select id="fType"><option>Admission Fee</option><option>Monthly Fee</option><option>Examination Fee</option><option>Other Fee</option></select></div><div><label>Payment period / note</label><input id="fPeriod" placeholder="e.g. December 2026"></div><div><label>Amount paid (PKR) *</label><input id="fAmount" type="number" min="1"></div><div><label>Payment date</label><input id="fDate" type="date"></div></div><button id="addFee" style="margin-top:14px">Save payment</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Type</th><th>Period</th><th>Amount</th><th>Date</th></tr></thead><tbody id="feeRows"></tbody></table></div></section>
+<section id="attendance" class="panel view hidden"><h2>Record attendance</h2><div class="grid"><div><label>Student *</label><select id="aStudent"></select></div><div><label>Date</label><input id="aDate" type="date"></div><div><label>Status</label><select id="aStatus"><option>Present</option><option>Absent</option><option>Late</option><option>Leave</option></select></div></div><button id="addAttendance" style="margin-top:14px">Save attendance</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></section>
+<section id="exams" class="panel view hidden"><h2>Record examination result</h2><div class="grid"><div><label>Student *</label><select id="eStudent"></select></div><div><label>Subject *</label><input id="eSubject" placeholder="Science"></div><div><label>Total marks</label><input id="eTotal" type="number" min="1"></div><div><label>Obtained marks</label><input id="eObtained" type="number" min="0"></div><div><label>Exam date</label><input id="eDate" type="date"></div></div><button id="addExam" style="margin-top:14px">Save result</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Date</th></tr></thead><tbody id="examRows"></tbody></table></div></section>
+</section>
+<p class="muted">RSC Student Management · Version 1.0 · Keep administrator credentials private.</p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// 1. Replace the placeholder values below with the web app config from Firebase Console.
+const firebaseConfig = {
+  apiKey: "AIzaSyCSgRyJI06e7LuBLf0p2l1Zu1G3jNYB0cw",
+  authDomain: "sindh-rising-star-rsc.firebaseapp.com",
+  projectId: "sindh-rising-star-rsc",
+  storageBucket: "sindh-rising-star-rsc.firebasestorage.app",
+  messagingSenderId: "325824438308",
+  appId: "1:325824438308:web:de9066773f397bed56f8b1",
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+const $=id=>document.getElementById(id);
+let students=[], fees=[], attendance=[], exams=[];
+const today=new Date().toISOString().slice(0,10);
+["sDate","fDate","aDate","eDate"].forEach(id=>$(id).value=today);
+function notify(t,bad=false){$("msg").innerHTML=`<div class="notice ${bad?"error":""}">${t}</div>`;setTimeout(()=>$("msg").innerHTML="",4500)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(v){return "Rs. "+Number(v||0).toLocaleString("en-PK")}
+function tab(name){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==name));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("secondary",x.dataset.tab!==name))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+async function loadAll(){
+ const [s,f,a,e]=await Promise.all(["students","fees","attendance","examinations"].map(c=>db.collection(c).get()));
+ students=s.docs.map(d=>({id:d.id,...d.data()}));fees=f.docs.map(d=>({id:d.id,...d.data()}));attendance=a.docs.map(d=>({id:d.id,...d.data()}));exams=e.docs.map(d=>({id:d.id,...d.data()}));
+ render();
+}
+function fillStudentSelect(id){$(id).innerHTML='<option value="">Choose student</option>'+students.map(s=>`<option value="${esc(s.id)}">${esc(s.admissionNo||"")} · ${esc(s.fullName||"")}</option>`).join("")}
+function render(){
+ $("studentCount").textContent=students.length;$("feeCount").textContent=fees.length;$("feeTotal").textContent=money(fees.reduce((n,x)=>n+Number(x.amount||x.paidAmount||0),0));
+ const q=$("studentSearch").value.toLowerCase();
+ $("studentRows").innerHTML=students.filter(s=>(s.fullName+" "+s.admissionNo+" "+s.fatherName).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.admissionNo)}</td><td>${esc(s.fullName)}</td><td>${esc(s.fatherName)}</td><td>${esc(s.class)}</td><td>${esc(s.phone)}</td></tr>`).join("");
+ fillStudentSelect("fStudent");fillStudentSelect("aStudent");fillStudentSelect("eStudent");
+ $("feeRows").innerHTML=fees.map(f=>`<tr><td>${esc(f.studentName||f.studentId)}</td><td>${esc(f.feeType)}</td><td>${esc(f.month||f.period)}</td><td>${money(f.amount||f.paidAmount)}</td><td>${esc(f.paymentDate||"")}</td></tr>`).join("");
+ $("attendanceRows").innerHTML=attendance.map(a=>`<tr><td>${esc(a.studentName||a.studentId)}</td><td>${esc(a.date)}</td><td>${esc(a.status)}</td></tr>`).join("");
+ $("examRows").innerHTML=exams.map(e=>`<tr><td>${esc(e.studentName||e.studentId)}</td><td>${esc(e.subject)}</td><td>${esc(e.obtainedMarks)} / ${esc(e.totalMarks)}</td><td>${esc(e.examDate)}</td></tr>`).join("");
+}
+$("studentSearch").oninput=render;
+$("loginBtn").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);$("loginMsg").textContent=""}catch(e){$("loginMsg").textContent=e.message}};
+$("logout").onclick=()=>auth.signOut();
+auth.onAuthStateChanged(async user=>{
+ $("login").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);
+ if(user){$("welcome").textContent="Administrator · "+user.email;try{await loadAll()}catch(e){notify("Could not load records: "+e.message,true)}}
+});
+$("addStudent").onclick=async()=>{
+ const fullName=$("sName").value.trim(),fatherName=$("sFather").value.trim();if(!fullName||!fatherName)return notify("Student and father's names are required.",true);
+ try{const ref=db.collection("students").doc();const admissionNo="RSC-"+String(Date.now()).slice(-8);
+ await ref.set({admissionNo,fullName,fatherName,class:$("sClass").value,admissionDate:$("sDate").value,phone:$("sPhone").value.trim(),address:$("sAddress").value.trim(),status:"Active",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ ["sName","sFather","sPhone","sAddress"].forEach(id=>$(id).value="");await loadAll();notify("Student saved: "+admissionNo);
+ }catch(e){notify("Save failed: "+e.message,true)}
+};
+$("addFee").onclick=async()=>{const id=$("fStudent").value,student=students.find(s=>s.id===id),amount=Number($("fAmount").value);if(!student||amount<=0)return notify("Choose a student and enter a valid amount.",true);
+ try{await db.collection("fees").add({studentId:id,studentName:student.fullName,feeType:$("fType").value,amount,paidAmount:amount,month:$("fPeriod").value.trim(),paymentDate:$("fDate").value,paymentStatus:"Paid",createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("fAmount").value="";await loadAll();notify("Payment saved successfully.")}catch(e){notify("Payment save failed: "+e.message,true)}
+};
+$("addAttendance").onclick=async()=>{const id=$("aStudent").value,s=students.find(x=>x.id===id);if(!s)return notify("Choose a student.",true);try{await db.collection("attendance").add({studentId:id,studentName:s.fullName,class:s.class,date:$("aDate").value,status:$("aStatus").value,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await loadAll();notify("Attendance saved.")}catch(e){notify("Attendance save failed: "+e.message,true)}};
+$("addExam").onclick=async()=>{const id=$("eStudent").value,s=students.find(x=>x.id===id),total=Number($("eTotal").value),obt=Number($("eObtained").value);if(!s||!$("eSubject").value.trim()||total<=0||obt<0||obt>total)return notify("Check student, subject and marks.",true);try{await db.collection("examinations").add({studentId:id,studentName:s.fullName,class:s.class,subject:$("eSubject").value.trim(),totalMarks:total,obtainedMarks:obt,examDate:$("eDate").value,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await loadAll();notify("Examination result saved.")}catch(e){notify("Result save failed: "+e.message,true)}};
+</script>
+</body></html>
