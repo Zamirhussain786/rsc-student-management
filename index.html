@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="dashboard" class="panel view"><h2>Dashboard</h2><div class="stats"><div class="stat">Students<strong id="studentCount">0</strong></div><div class="stat">Fee entries<strong id="feeCount">0</strong></div><div class="stat">Payments recorded<strong id="feeTotal">Rs. 0</strong></div></div><p class="muted">Figures update from your Firebase records.</p></section>
 <section id="students" class="panel view hidden"><h2>Register student</h2>
 <div class="grid"><div><label>Student full name *</label><input id="sName"></div><div><label>Father's name *</label><input id="sFather"></div><div><label>Class *</label><select id="sClass"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></select></div><div><label>Admission date</label><input id="sDate" type="date"></div><div><label>Parent contact</label><input id="sPhone" type="tel"></div><div><label>Address</label><input id="sAddress"></div></div>
-<button id="addStudent" style="margin-top:14px">Save student</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row"><h2 style="margin:0">Student records</h2><input id="studentSearch" style="max-width:260px" placeholder="Search name or admission no."></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Father</th><th>Class</<th>Phone</th><th>Profile</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
+<button id="addStudent" style="margin-top:14px">Save student</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row"><h2 style="margin:0">Student records</h2><input id="studentSearch" style="max-width:260px" placeholder="Search name or admission no."></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Father</th><th>Class</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
 <section id="profileModal" class="panel hidden">
 <div class="row">
 <h2>Student Profile</h2>
@@ -85,23 +85,82 @@ async function loadAll(){
 }
 function fillStudentSelect(id){$(id).innerHTML='<option value="">Choose student</option>'+students.map(s=>`<option value="${esc(s.id)}">${esc(s.admissionNo||"")} · ${esc(s.fullName||"")}</option>`).join("")}
 function viewProfile(id){
- const s=students.find(x=>x.id===id);
- if(!s)return;
- $("profileDetails").innerHTML=`
- <p><strong>Admission No:</strong> ${esc(s.admissionNo)}</p>
- <p><strong>Student Name:</strong> ${esc(s.fullName)}</p>
- <p><strong>Father's Name:</strong> ${esc(s.fatherName)}</p>
- <p><strong>Class:</strong> ${esc(s.class)}</p>
- <p><strong>Admission Date:</strong> ${esc(s.admissionDate)}</p>
- <p><strong>Parent Contact:</strong> ${esc(s.phone)}</p>
- <p><strong>Address:</strong> ${esc(s.address)}</p>
- <p><strong>Status:</strong> ${esc(s.status)}</p>`;
- $("profileModal").classList.remove("hidden");
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+
+  $("profileDetails").innerHTML = `
+    <p><strong>Admission No:</strong> ${esc(s.admissionNo)}</p>
+    <p><strong>Student Name:</strong> ${esc(s.fullName)}</p>
+    <p><strong>Father's Name:</strong> ${esc(s.fatherName)}</p>
+    <p><strong>Class:</strong> ${esc(s.class)}</p>
+    <p><strong>Admission Date:</strong> ${esc(s.admissionDate)}</p>
+    <p><strong>Parent Contact:</strong> ${esc(s.phone)}</p>
+    <p><strong>Address:</strong> ${esc(s.address)}</p>
+    <p><strong>Status:</strong> ${esc(s.status)}</p>
+  `;
+
+  $("profileModal").classList.remove("hidden");
 }
+
+async function editStudent(id){
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+
+  const fullName = prompt("Student full name:", s.fullName);
+  if (fullName === null) return;
+
+  const fatherName = prompt("Father's name:", s.fatherName);
+  if (fatherName === null) return;
+
+  const phone = prompt("Parent contact:", s.phone || "");
+  if (phone === null) return;
+
+  const address = prompt("Home address:", s.address || "");
+  if (address === null) return;
+
+  const newClass = prompt("Class (e.g. Class 1):", s.class);
+  if (newClass === null) return;
+
+  if (!fullName.trim() || !fatherName.trim() || !newClass.trim()){
+    alert("Student name, father's name and class are required.");
+    return;
+  }
+
+  try {
+    await db.collection("students").doc(id).update({
+      fullName: fullName.trim(),
+      fatherName: fatherName.trim(),
+      phone: phone.trim(),
+      address: address.trim(),
+      class: newClass.trim()
+    });
+
+    await loadAll();
+    alert("Student updated successfully.");
+  } catch(e) {
+    alert("Update failed: " + e.message);
+  }
+}
+
+async function deleteStudent(id){
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+
+  if (!confirm("Delete " + s.fullName + "? Fee, attendance and examination history will be kept.")){
+    return;
+  }
+
+  try {
+    await db.collection("students").doc(id).delete();
+    await loadAll();
+    alert("Student deleted successfully.");
+  } catch(e) {
+    alert("Delete failed: " + e.message);
+  }
 function render(){
  $("studentCount").textContent=students.length;$("feeCount").textContent=fees.length;$("feeTotal").textContent=money(fees.reduce((n,x)=>n+Number(x.amount||x.paidAmount||0),0));
  const q=$("studentSearch").value.toLowerCase();
- $("studentRows").innerHTML=students.filter(s=>(s.fullName+" "+s.admissionNo+" "+s.fatherName).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.admissionNo)}</td><td>${esc(s.fullName)}</td><td>${esc(s.fatherName)}</td><td>${esc(s.class)}</td><td>${esc(s.phone)}</td><td><button onclick="viewProfile('${s.id}')">View Profile</button></td></tr>`).join("");
+ $("studentRows").innerHTML=students.filter(s=>(s.fullName+" "+s.admissionNo+" "+s.fatherName).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.admissionNo)}</td><td>${esc(s.fullName)}</td><td>${esc(s.fatherName)}</td><td>${esc(s.class)}</td><td>${esc(s.phone)}</td><td><button onclick="viewProfile('${s.id}')">View Profile</button><button class="secondary" onclick="editStudent('${s.id}')">Edit</button><button class="danger" onclick="deleteStudent('${s.id}')">Delete</button></td></tr>`).join("");
  fillStudentSelect("fStudent");fillStudentSelect("aStudent");fillStudentSelect("eStudent");
  $("feeRows").innerHTML=fees.map(f=>`<tr><td>${esc(f.studentName||f.studentId)}</td><td>${esc(f.feeType)}</td><td>${esc(f.month||f.period)}</td><td>${money(f.amount||f.paidAmount)}</td><td>${esc(f.paymentDate||"")}</td></tr>`).join("");
  $("attendanceRows").innerHTML=attendance.map(a=>`<tr><td>${esc(a.studentName||a.studentId)}</td><td>${esc(a.date)}</td><td>${esc(a.status)}</td></tr>`).join("");
