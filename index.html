@@ -6,41 +6,140 @@
 <meta name="theme-color" content="#173b68">
 <title>RSC | Student Management</title>
 <style>
-:root{--navy:#173b68;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#68758a;--line:#e2e8f0;--green:#16834a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+:root{--navy:#173b68;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#68758a;--line:#e2e8f0;--green:#16834a;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
 header{background:var(--navy);color:white;padding:18px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;gap:12px}
-.logo{background:white;color:var(--navy);font-weight:900;border-radius:12px;padding:10px;font-size:18px}header h1{font-size:17px;margin:0}header p{margin:2px 0 0;color:#d8e7fa;font-size:12px}
-main{max-width:1100px;margin:20px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #1b365408}
-h2{font-size:20px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}.tabs button{white-space:nowrap}
-button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#eaf0f8;color:var(--navy)}button.danger{background:#b42318}
+.logo{background:white;color:var(--navy);font-weight:900;border-radius:12px;padding:10px;font-size:18px}
+header h1{font-size:17px;margin:0}
+header p{margin:2px 0 0;color:#d8e7fa;font-size:12px}
+main{max-width:1100px;margin:20px auto;padding:0 14px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #1b365408}
+h2{font-size:20px;margin:0 0 14px}
+h3{font-size:16px;margin:16px 0 10px}
+.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}
+.tabs button{white-space:nowrap}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer;margin:2px}
+button.secondary{background:#eaf0f8;color:var(--navy)}
+button.danger{background:var(--red)}
 input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white;font:inherit}
-label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7f9fc;border:1px solid var(--line);padding:14px;border-radius:12px}.stat strong{display:block;font-size:23px;margin-top:4px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
-.tablewrap{overflow:auto}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;background:#edf7f0;color:#126438;margin:12px 0}.error{background:#fff0ef;color:#a1261b}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-@media(max-width:650px){.grid,.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}header{padding:14px}.hide-mobile{display:none}}
-@media(max-width:420px){.grid,.stats{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#f7f9fc;border:1px solid var(--line);padding:14px;border-radius:12px}
+.stat strong{display:block;font-size:22px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px}
+.tablewrap{overflow:auto}
+.hidden{display:none!important}
+.notice{padding:11px 13px;border-radius:10px;background:#edf7f0;color:#126438;margin:12px 0}
+.error{background:#fff0ef;color:#a1261b}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.paid{background:#e5f6eb;color:#126438}
+.partial{background:#fff4d6;color:#885900}
+.unpaid{background:#ffebeb;color:#a1261b}
+.reportline{padding:12px;border-bottom:1px solid var(--line)}
+@media(max-width:650px){
+ .grid,.stats{grid-template-columns:1fr 1fr}
+ .panel{padding:14px}
+ header{padding:14px}
+}
+@media(max-width:420px){
+ .grid,.stats{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">RSC</div><div><h1>SINDH RISING STAR</h1><p>COACHING CENTER · STUDENT MANAGEMENT</p></div></header>
+<header>
+<div class="logo">RSC</div>
+<div>
+<h1>SINDH RISING STAR</h1>
+<p>COACHING CENTER · STUDENT MANAGEMENT</p>
+</div>
+</header>
+
 <main>
 <section id="login" class="panel">
-<h2>Administrator Login</h2><p class="muted">Sign in with the administrator email and password created in Firebase Authentication.</p>
-<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Administrator email">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-<div class="row" style="margin-top:14px"><button id="loginBtn">Sign in</button><span id="loginMsg" class="muted"></span></div>
+<h2>Administrator Login</h2>
+<p class="muted">Sign in with your Firebase administrator account.</p>
+<label>Email</label>
+<input id="email" type="email" autocomplete="username">
+<label>Password</label>
+<input id="password" type="password" autocomplete="current-password">
+<div class="row" style="margin-top:14px">
+<button id="loginBtn">Sign in</button>
+<span id="loginMsg" class="muted"></span>
+</div>
 </section>
+
 <section id="app" class="hidden">
-<div class="row panel"><div><strong id="welcome">Administrator</strong><div class="muted">RSC management dashboard</div></div><button id="logout" class="secondary">Sign out</button></div>
+<div class="row panel">
+<div>
+<strong id="welcome">Administrator</strong>
+<div class="muted">RSC management dashboard</div>
+</div>
+<button id="logout" class="secondary">Sign out</button>
+</div>
+
 <nav class="tabs">
-<button data-tab="dashboard">Dashboard</button><button class="secondary" data-tab="students">Students</button><button class="secondary" data-tab="fees">Fees</button><button class="secondary" data-tab="attendance">Attendance</button><button class="secondary" data-tab="exams">Examinations</button>
+<button data-tab="dashboard">Dashboard</button>
+<button class="secondary" data-tab="students">Students</button>
+<button class="secondary" data-tab="fees">Fees</button>
+<button class="secondary" data-tab="attendance">Attendance</button>
+<button class="secondary" data-tab="exams">Examinations</button>
 </nav>
+
 <div id="msg"></div>
-<section id="dashboard" class="panel view"><h2>Dashboard</h2><div class="stats"><div class="stat">Students<strong id="studentCount">0</strong></div><div class="stat">Fee entries<strong id="feeCount">0</strong></div><div class="stat">Payments recorded<strong id="feeTotal">Rs. 0</strong></div></div><p class="muted">Figures update from your Firebase records.</p></section>
-<section id="students" class="panel view hidden"><h2>Register student</h2>
-<div class="grid"><div><label>Student full name *</label><input id="sName"></div><div><label>Father's name *</label><input id="sFather"></div><div><label>Class *</label><select id="sClass"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></select></div><div><label>Admission date</label><input id="sDate" type="date"></div><div><label>Parent contact</label><input id="sPhone" type="tel"></div><div><label>Address</label><input id="sAddress"></div></div>
-<button id="addStudent" style="margin-top:14px">Save student</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row"><h2 style="margin:0">Student records</h2><input id="studentSearch" style="max-width:260px" placeholder="Search name or admission no."></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Father</th><th>Class</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
+
+<section id="dashboard" class="panel view">
+<h2>Dashboard</h2>
+<div class="stats">
+<div class="stat">Students<strong id="studentCount">0</strong></div>
+<div class="stat">Fee entries<strong id="feeCount">0</strong></div>
+<div class="stat">Total collected<strong id="feeTotal">Rs. 0</strong></div>
+<div class="stat">This month outstanding<strong id="dashboardDue">Rs. 0</strong></div>
+</div>
+<p class="muted">Dashboard figures are calculated from your Firebase records.</p>
+</section>
+
+<section id="students" class="panel view hidden">
+<h2>Register Student</h2>
+<div class="grid">
+<div><label>Student full name *</label><input id="sName"></div>
+<div><label>Father's name *</label><input id="sFather"></div>
+<div>
+<label>Class *</label>
+<select id="sClass">
+<option>Class 1</option><option>Class 2</option>
+<option>Class 3</option><option>Class 4</option>
+<option>Class 5</option><option>Class 6</option>
+<option>Class 7</option><option>Class 8</option>
+</select>
+</div>
+<div><label>Admission date</label><input id="sDate" type="date"></div>
+<div><label>Parent contact</label><input id="sPhone" type="tel"></div>
+<div><label>Address</label><input id="sAddress"></div>
+</div>
+<button id="addStudent" style="margin-top:14px">Save Student</button>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<div class="row">
+<h2 style="margin:0">Student Records</h2>
+<input id="studentSearch" style="max-width:260px" placeholder="Search student">
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>Admission No.</th><th>Name</th><th>Father</th>
+<th>Class</th><th>Phone</th><th>Actions</th>
+</tr></thead>
+<tbody id="studentRows"></tbody>
+</table>
+</div>
+</section>
+
 <section id="profileModal" class="panel hidden">
 <div class="row">
 <h2>Student Profile</h2>
@@ -48,143 +147,524 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 </div>
 <div id="profileDetails"></div>
 </section>
-<section id="fees" class="panel view hidden"><h2>Record fee payment</h2><div class="grid"><div><label>Student *</label><select id="fStudent"></select></div><div><label>Fee type</label><select id="fType"><option>Admission Fee</option><option>Monthly Fee</option><option>Examination Fee</option><option>Other Fee</option></select></div><div><label>Payment period / note</label><input id="fPeriod" placeholder="e.g. December 2026"></div><div><label>Amount paid (PKR) *</label><input id="fAmount" type="number" min="1"></div><div><label>Payment date</label><input id="fDate" type="date"></div></div><button id="addFee" style="margin-top:14px">Save payment</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Type</th><th>Period</th><th>Amount</th><th>Date</th></tr></thead><tbody id="feeRows"></tbody></table></div></section>
-<section id="attendance" class="panel view hidden"><h2>Record attendance</h2><div class="grid"><div><label>Student *</label><select id="aStudent"></select></div><div><label>Date</label><input id="aDate" type="date"></div><div><label>Status</label><select id="aStatus"><option>Present</option><option>Absent</option><option>Late</option><option>Leave</option></select></div></div><button id="addAttendance" style="margin-top:14px">Save attendance</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></section>
-<section id="exams" class="panel view hidden"><h2>Record examination result</h2><div class="grid"><div><label>Student *</label><select id="eStudent"></select></div><div><label>Subject *</label><input id="eSubject" placeholder="Science"></div><div><label>Total marks</label><input id="eTotal" type="number" min="1"></div><div><label>Obtained marks</label><input id="eObtained" type="number" min="0"></div><div><label>Exam date</label><input id="eDate" type="date"></div></div><button id="addExam" style="margin-top:14px">Save result</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Date</th></tr></thead><tbody id="examRows"></tbody></table></div></section>
+
+<section id="fees" class="panel view hidden">
+<h2>Monthly Fee Management</h2>
+<p class="muted">Monthly fee is automatically suggested according to the student's class.</p>
+
+<div class="grid">
+<div>
+<label>Student *</label>
+<select id="fStudent"></select>
+</div>
+<div>
+<label>Fee month *</label>
+<input id="fMonth" type="month">
+</div>
+<div>
+<label>Monthly fee (PKR)</label>
+<input id="fExpected" type="number" readonly>
+</div>
+<div>
+<label>Payment amount (PKR) *</label>
+<input id="fAmount" type="number" min="1" placeholder="Enter amount paid">
+</div>
+<div>
+<label>Payment date</label>
+<input id="fDate" type="date">
+</div>
+</div>
+
+<p class="muted" id="feeHint">Choose a student to see the monthly fee.</p>
+<button id="addFee" style="margin-top:14px">Save Payment</button>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+<h2>Monthly Accounts Report</h2>
+<label>Select month for report</label>
+<input id="reportMonth" type="month">
+
+<div class="stats" style="margin-top:14px">
+<div class="stat">Expected Fees<strong id="expectedTotal">Rs. 0</strong></div>
+<div class="stat">Collected<strong id="collectedTotal">Rs. 0</strong></div>
+<div class="stat">Outstanding<strong id="outstandingTotal">Rs. 0</strong></div>
+<div class="stat">Students<strong id="reportStudents">0</strong></div>
+</div>
+
+<h3>Student-wise Fee Status</h3>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>Student</th><th>Class</th><th>Fee</th>
+<th>Paid</th><th>Remaining</th><th>Status</th>
+</tr></thead>
+<tbody id="monthlyRows"></tbody>
+</table>
+</div>
+
+<h3>Payment History</h3>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>Student</th><th>Month</th><th>Paid</th><th>Date</th><th>Actions</th>
+</tr></thead>
+<tbody id="feeRows"></tbody>
+</table>
+</div>
+<button id="printReport" class="secondary" style="margin-top:12px">Print Monthly Report</button>
 </section>
-<p class="muted">RSC Student Management · Version 1.0 · Keep administrator credentials private.</p>
+
+<section id="attendance" class="panel view hidden">
+<h2>Record Attendance</h2>
+<div class="grid">
+<div><label>Student *</label><select id="aStudent"></select></div>
+<div><label>Date</label><input id="aDate" type="date"></div>
+<div>
+<label>Status</label>
+<select id="aStatus">
+<option>Present</option><option>Absent</option>
+<option>Late</option><option>Leave</option>
+</select>
+</div>
+</div>
+<button id="addAttendance" style="margin-top:14px">Save Attendance</button>
+<div class="tablewrap" style="margin-top:18px">
+<table><thead><tr><th>Student</th><th>Date</th><th>Status</th></tr></thead>
+<tbody id="attendanceRows"></tbody></table>
+</div>
+</section>
+
+<section id="exams" class="panel view hidden">
+<h2>Record Examination Result</h2>
+<div class="grid">
+<div><label>Student *</label><select id="eStudent"></select></div>
+<div><label>Subject *</label><input id="eSubject" placeholder="Science"></div>
+<div><label>Total marks</label><input id="eTotal" type="number" min="1"></div>
+<div><label>Obtained marks</label><input id="eObtained" type="number" min="0"></div>
+<div><label>Exam date</label><input id="eDate" type="date"></div>
+</div>
+<button id="addExam" style="margin-top:14px">Save Result</button>
+<div class="tablewrap" style="margin-top:18px">
+<table><thead><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Date</th></tr></thead>
+<tbody id="examRows"></tbody></table>
+</div>
+</section>
+</section>
+
+<p class="muted">RSC Student Management · Keep administrator credentials private.</p>
 </main>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-// 1. Replace the placeholder values below with the web app config from Firebase Console.
 const firebaseConfig = {
   apiKey: "AIzaSyCSgRyJI06e7LuBLf0p2l1Zu1G3jNYB0cw",
   authDomain: "sindh-rising-star-rsc.firebaseapp.com",
   projectId: "sindh-rising-star-rsc",
   storageBucket: "sindh-rising-star-rsc.firebasestorage.app",
   messagingSenderId: "325824438308",
-  appId: "1:325824438308:web:de9066773f397bed56f8b1",
+  appId: "1:325824438308:web:de9066773f397bed56f8b1"
 };
+
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
 const $=id=>document.getElementById(id);
-let students=[], fees=[], attendance=[], exams=[];
+
+let students=[],fees=[],attendance=[],exams=[];
+
 const today=new Date().toISOString().slice(0,10);
+const currentMonth=today.slice(0,7);
+
 ["sDate","fDate","aDate","eDate"].forEach(id=>$(id).value=today);
-function notify(t,bad=false){$("msg").innerHTML=`<div class="notice ${bad?"error":""}">${t}</div>`;setTimeout(()=>$("msg").innerHTML="",4500)}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function money(v){return "Rs. "+Number(v||0).toLocaleString("en-PK")}
-function tab(name){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==name));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("secondary",x.dataset.tab!==name))}
+$("fMonth").value=currentMonth;
+$("reportMonth").value=currentMonth;
+
+function notify(t,bad=false){
+ $("msg").innerHTML=`<div class="notice ${bad?"error":""}">${t}</div>`;
+ setTimeout(()=>$("msg").innerHTML="",4500);
+}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function money(v){
+ return "Rs. "+Number(v||0).toLocaleString("en-PK");
+}
+function feeRate(cls){
+ const n=Number(String(cls||"").replace(/\D/g,""));
+ if(n>=1&&n<=3)return 500;
+ if(n===4)return 700;
+ if(n>=5&&n<=8)return 1000;
+ return 0;
+}
+function monthLabel(m){
+ if(!m)return "";
+ const [y,mo]=m.split("-");
+ return new Date(Number(y),Number(mo)-1,1).toLocaleString("en",{month:"long",year:"numeric"});
+}
+function tab(name){
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==name));
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("secondary",x.dataset.tab!==name));
+ $("profileModal").classList.add("hidden");
+}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
 async function loadAll(){
- const [s,f,a,e]=await Promise.all(["students","fees","attendance","examinations"].map(c=>db.collection(c).get()));
- students=s.docs.map(d=>({id:d.id,...d.data()}));fees=f.docs.map(d=>({id:d.id,...d.data()}));attendance=a.docs.map(d=>({id:d.id,...d.data()}));exams=e.docs.map(d=>({id:d.id,...d.data()}));
+ const [s,f,a,e]=await Promise.all(
+  ["students","fees","attendance","examinations"].map(c=>db.collection(c).get())
+ );
+ students=s.docs.map(d=>({id:d.id,...d.data()}));
+ fees=f.docs.map(d=>({id:d.id,...d.data()}));
+ attendance=a.docs.map(d=>({id:d.id,...d.data()}));
+ exams=e.docs.map(d=>({id:d.id,...d.data()}));
  render();
 }
-function fillStudentSelect(id){$(id).innerHTML='<option value="">Choose student</option>'+students.map(s=>`<option value="${esc(s.id)}">${esc(s.admissionNo||"")} · ${esc(s.fullName||"")}</option>`).join("")}
+function fillStudentSelect(id){
+ $(id).innerHTML='<option value="">Choose student</option>'+
+ students.map(s=>`<option value="${esc(s.id)}">${esc(s.admissionNo||"")} · ${esc(s.fullName||"")}</option>`).join("");
+}
 function viewProfile(id){
-  const s = students.find(x => x.id === id);
-  if (!s) return;
-
-  $("profileDetails").innerHTML = `
-    <p><strong>Admission No:</strong> ${esc(s.admissionNo)}</p>
-    <p><strong>Student Name:</strong> ${esc(s.fullName)}</p>
-    <p><strong>Father's Name:</strong> ${esc(s.fatherName)}</p>
-    <p><strong>Class:</strong> ${esc(s.class)}</p>
-    <p><strong>Admission Date:</strong> ${esc(s.admissionDate)}</p>
-    <p><strong>Parent Contact:</strong> ${esc(s.phone)}</p>
-    <p><strong>Address:</strong> ${esc(s.address)}</p>
-    <p><strong>Status:</strong> ${esc(s.status)}</p>
-  `;
-
-  $("profileModal").classList.remove("hidden");
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+ $("profileDetails").innerHTML=`
+ <p><strong>Admission No:</strong> ${esc(s.admissionNo)}</p>
+ <p><strong>Student Name:</strong> ${esc(s.fullName)}</p>
+ <p><strong>Father's Name:</strong> ${esc(s.fatherName)}</p>
+ <p><strong>Class:</strong> ${esc(s.class)}</p>
+ <p><strong>Admission Date:</strong> ${esc(s.admissionDate)}</p>
+ <p><strong>Parent Contact:</strong> ${esc(s.phone)}</p>
+ <p><strong>Address:</strong> ${esc(s.address)}</p>
+ <p><strong>Status:</strong> ${esc(s.status)}</p>`;
+ $("profileModal").classList.remove("hidden");
 }
-
 async function editStudent(id){
-  const s = students.find(x => x.id === id);
-  if (!s) return;
-
-  const fullName = prompt("Student full name:", s.fullName);
-  if (fullName === null) return;
-
-  const fatherName = prompt("Father's name:", s.fatherName);
-  if (fatherName === null) return;
-
-  const phone = prompt("Parent contact:", s.phone || "");
-  if (phone === null) return;
-
-  const address = prompt("Home address:", s.address || "");
-  if (address === null) return;
-
-  const newClass = prompt("Class (e.g. Class 1):", s.class);
-  if (newClass === null) return;
-
-  if (!fullName.trim() || !fatherName.trim() || !newClass.trim()){
-    alert("Student name, father's name and class are required.");
-    return;
-  }
-
-  try {
-    await db.collection("students").doc(id).update({
-      fullName: fullName.trim(),
-      fatherName: fatherName.trim(),
-      phone: phone.trim(),
-      address: address.trim(),
-      class: newClass.trim()
-    });
-
-    await loadAll();
-    alert("Student updated successfully.");
-  } catch(e) {
-    alert("Update failed: " + e.message);
-  }
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+ const fullName=prompt("Student full name:",s.fullName);
+ if(fullName===null)return;
+ const fatherName=prompt("Father's name:",s.fatherName);
+ if(fatherName===null)return;
+ const phone=prompt("Parent contact:",s.phone||"");
+ if(phone===null)return;
+ const address=prompt("Home address:",s.address||"");
+ if(address===null)return;
+ const newClass=prompt("Class (e.g. Class 1):",s.class);
+ if(newClass===null)return;
+ if(!fullName.trim()||!fatherName.trim()||!newClass.trim()){
+  alert("Student name, father's name and class are required.");
+  return;
+ }
+ try{
+  await db.collection("students").doc(id).update({
+   fullName:fullName.trim(),fatherName:fatherName.trim(),
+   phone:phone.trim(),address:address.trim(),class:newClass.trim()
+  });
+  await loadAll();
+  alert("Student updated successfully.");
+ }catch(e){alert("Update failed: "+e.message);}
 }
-
 async function deleteStudent(id){
-  const s = students.find(x => x.id === id);
-  if (!s) return;
-
-  if (!confirm("Delete " + s.fullName + "? Fee, attendance and examination history will be kept.")){
-    return;
-  }
-
-  try {
-    await db.collection("students").doc(id).delete();
-    await loadAll();
-    alert("Student deleted successfully.");
-  } catch(e) {
-    alert("Delete failed: " + e.message);
-  }
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+ if(!confirm("Delete "+s.fullName+"? Fee, attendance and examination history will be kept."))return;
+ try{
+  await db.collection("students").doc(id).delete();
+  await loadAll();
+  alert("Student deleted successfully.");
+ }catch(e){alert("Delete failed: "+e.message);}
 }
+
+function updateFeeSuggestion(){
+ const id=$("fStudent").value;
+ const s=students.find(x=>x.id===id);
+ const rate=s?feeRate(s.class):0;
+ $("fExpected").value=rate||"";
+ $("feeHint").textContent=s
+  ?"Monthly fee for "+s.class+" is "+money(rate)+". You can record a full or partial payment."
+  :"Choose a student to see the monthly fee.";
+}
+
+function monthPayments(month){
+ return fees.filter(f=>f.monthKey===month);
+}
+
+function renderMonthlyReport(){
+ const month=$("reportMonth").value||currentMonth;
+ const active=students.filter(s=>(s.status||"Active")==="Active");
+ const payments=monthPayments(month);
+ let expected=0,collected=0;
+
+ const rows=active.map(s=>{
+  const rate=feeRate(s.class);
+  const paid=payments.filter(f=>f.studentId===s.id)
+   .reduce((n,f)=>n+Number(f.paidAmount??f.amount??0),0);
+  const due=Math.max(0,rate-paid);
+  const status=paid>=rate&&rate>0?"Paid":paid>0?"Partial":"Unpaid";
+  expected+=rate;
+  collected+=paid;
+  return `<tr>
+   <td>${esc(s.fullName)}</td>
+   <td>${esc(s.class)}</td>
+   <td>${money(rate)}</td>
+   <td>${money(paid)}</td>
+   <td>${money(due)}</td>
+   <td><span class="status ${status.toLowerCase()}">${status}</span></td>
+  </tr>`;
+ }).join("");
+
+ $("expectedTotal").textContent=money(expected);
+ $("collectedTotal").textContent=money(collected);
+ $("outstandingTotal").textContent=money(Math.max(0,expected-collected));
+ $("reportStudents").textContent=active.length;
+ $("monthlyRows").innerHTML=rows||'<tr><td colspan="6">No students found.</td></tr>';
+
+ if(month===currentMonth){
+  $("dashboardDue").textContent=money(Math.max(0,expected-collected));
+ }
+}
+
 function render(){
- $("studentCount").textContent=students.length;$("feeCount").textContent=fees.length;$("feeTotal").textContent=money(fees.reduce((n,x)=>n+Number(x.amount||x.paidAmount||0),0));
+ $("studentCount").textContent=students.length;
+ $("feeCount").textContent=fees.length;
+ $("feeTotal").textContent=money(fees.reduce((n,x)=>n+Number(x.paidAmount??x.amount??0),0));
+
  const q=$("studentSearch").value.toLowerCase();
- $("studentRows").innerHTML=students.filter(s=>(s.fullName+" "+s.admissionNo+" "+s.fatherName).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.admissionNo)}</td><td>${esc(s.fullName)}</td><td>${esc(s.fatherName)}</td><td>${esc(s.class)}</td><td>${esc(s.phone)}</td><td><button onclick="viewProfile('${s.id}')">View Profile</button><button class="secondary" onclick="editStudent('${s.id}')">Edit</button><button class="danger" onclick="deleteStudent('${s.id}')">Delete</button></td></tr>`).join("");
- fillStudentSelect("fStudent");fillStudentSelect("aStudent");fillStudentSelect("eStudent");
- $("feeRows").innerHTML=fees.map(f=>`<tr><td>${esc(f.studentName||f.studentId)}</td><td>${esc(f.feeType)}</td><td>${esc(f.month||f.period)}</td><td>${money(f.amount||f.paidAmount)}</td><td>${esc(f.paymentDate||"")}</td></tr>`).join("");
- $("attendanceRows").innerHTML=attendance.map(a=>`<tr><td>${esc(a.studentName||a.studentId)}</td><td>${esc(a.date)}</td><td>${esc(a.status)}</td></tr>`).join("");
- $("examRows").innerHTML=exams.map(e=>`<tr><td>${esc(e.studentName||e.studentId)}</td><td>${esc(e.subject)}</td><td>${esc(e.obtainedMarks)} / ${esc(e.totalMarks)}</td><td>${esc(e.examDate)}</td></tr>`).join("");
+ $("studentRows").innerHTML=students.filter(s=>
+  (s.fullName+" "+s.admissionNo+" "+s.fatherName).toLowerCase().includes(q)
+ ).map(s=>`<tr>
+ <td>${esc(s.admissionNo)}</td>
+ <td>${esc(s.fullName)}</td>
+ <td>${esc(s.fatherName)}</td>
+ <td>${esc(s.class)}</td>
+ <td>${esc(s.phone)}</td>
+ <td>
+ <button onclick="viewProfile('${s.id}')">View</button>
+ <button class="secondary" onclick="editStudent('${s.id}')">Edit</button>
+ <button class="danger" onclick="deleteStudent('${s.id}')">Delete</button>
+ </td></tr>`).join("");
+
+ fillStudentSelect("fStudent");
+ fillStudentSelect("aStudent");
+ fillStudentSelect("eStudent");
+
+ $("feeRows").innerHTML=fees.slice().sort((a,b)=>
+  String(b.paymentDate||"").localeCompare(String(a.paymentDate||""))
+ ).map(f=>{
+  const isNew=!!f.monthKey;
+  return `<tr>
+   <td>${esc(f.studentName||f.studentId)}</td>
+   <td>${esc(isNew?monthLabel(f.monthKey):(f.month||f.period||"Old record"))}</td>
+   <td>${money(f.paidAmount??f.amount)}</td>
+   <td>${esc(f.paymentDate||"")}</td>
+   <td>${isNew
+    ?`<button class="secondary" onclick="editFee('${f.id}')">Edit</button><button class="danger" onclick="deleteFee('${f.id}')">Delete</button>`
+    :"Historical record"}
+   </td>
+  </tr>`;
+ }).join("");
+
+ $("attendanceRows").innerHTML=attendance.map(a=>`<tr>
+ <td>${esc(a.studentName||a.studentId)}</td>
+ <td>${esc(a.date)}</td>
+ <td>${esc(a.status)}</td>
+ </tr>`).join("");
+
+ $("examRows").innerHTML=exams.map(e=>`<tr>
+ <td>${esc(e.studentName||e.studentId)}</td>
+ <td>${esc(e.subject)}</td>
+ <td>${esc(e.obtainedMarks)} / ${esc(e.totalMarks)}</td>
+ <td>${esc(e.examDate)}</td>
+ </tr>`).join("");
+
+ renderMonthlyReport();
+ updateFeeSuggestion();
 }
+
 $("studentSearch").oninput=render;
-$("loginBtn").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);$("loginMsg").textContent=""}catch(e){$("loginMsg").textContent=e.message}};
+$("fStudent").onchange=updateFeeSuggestion;
+$("reportMonth").onchange=renderMonthlyReport;
+
+$("loginBtn").onclick=async()=>{
+ try{
+  await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);
+  $("loginMsg").textContent="";
+ }catch(e){$("loginMsg").textContent=e.message;}
+};
 $("logout").onclick=()=>auth.signOut();
+
 auth.onAuthStateChanged(async user=>{
- $("login").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);
- if(user){$("welcome").textContent="Administrator · "+user.email;try{await loadAll()}catch(e){notify("Could not load records: "+e.message,true)}}
+ $("login").classList.toggle("hidden",!!user);
+ $("app").classList.toggle("hidden",!user);
+ if(user){
+  $("welcome").textContent="Administrator · "+user.email;
+  try{await loadAll();}
+  catch(e){notify("Could not load records: "+e.message,true);}
+ }
 });
+
 $("addStudent").onclick=async()=>{
- const fullName=$("sName").value.trim(),fatherName=$("sFather").value.trim();if(!fullName||!fatherName)return notify("Student and father's names are required.",true);
- try{const ref=db.collection("students").doc();const admissionNo="RSC-"+String(Date.now()).slice(-8);
- await ref.set({admissionNo,fullName,fatherName,class:$("sClass").value,admissionDate:$("sDate").value,phone:$("sPhone").value.trim(),address:$("sAddress").value.trim(),status:"Active",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
- ["sName","sFather","sPhone","sAddress"].forEach(id=>$(id).value="");await loadAll();notify("Student saved: "+admissionNo);
- }catch(e){notify("Save failed: "+e.message,true)}
+ const fullName=$("sName").value.trim();
+ const fatherName=$("sFather").value.trim();
+ if(!fullName||!fatherName)return notify("Student and father's names are required.",true);
+ try{
+  const ref=db.collection("students").doc();
+  const admissionNo="RSC-"+String(Date.now()).slice(-8);
+  await ref.set({
+   admissionNo,fullName,fatherName,class:$("sClass").value,
+   admissionDate:$("sDate").value,phone:$("sPhone").value.trim(),
+   address:$("sAddress").value.trim(),status:"Active",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  ["sName","sFather","sPhone","sAddress"].forEach(id=>$(id).value="");
+  await loadAll();
+  notify("Student saved: "+admissionNo);
+ }catch(e){notify("Save failed: "+e.message,true);}
 };
-$("addFee").onclick=async()=>{const id=$("fStudent").value,student=students.find(s=>s.id===id),amount=Number($("fAmount").value);if(!student||amount<=0)return notify("Choose a student and enter a valid amount.",true);
- try{await db.collection("fees").add({studentId:id,studentName:student.fullName,feeType:$("fType").value,amount,paidAmount:amount,month:$("fPeriod").value.trim(),paymentDate:$("fDate").value,paymentStatus:"Paid",createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("fAmount").value="";await loadAll();notify("Payment saved successfully.")}catch(e){notify("Payment save failed: "+e.message,true)}
+
+$("addFee").onclick=async()=>{
+ const id=$("fStudent").value;
+ const student=students.find(s=>s.id===id);
+ const month=$("fMonth").value;
+ const amount=Number($("fAmount").value);
+ const rate=student?feeRate(student.class):0;
+
+ if(!student||!month||!rate||!Number.isFinite(amount)||amount<=0){
+  return notify("Choose a student and month, and enter a valid payment amount.",true);
+ }
+
+ const alreadyPaid=monthPayments(month)
+  .filter(f=>f.studentId===id)
+  .reduce((n,f)=>n+Number(f.paidAmount??f.amount??0),0);
+
+ if(alreadyPaid>=rate){
+  return notify("This student's monthly fee is already fully paid.",true);
+ }
+ if(amount>rate-alreadyPaid){
+  return notify("Payment exceeds the remaining balance of "+money(rate-alreadyPaid)+".",true);
+ }
+
+ try{
+  await db.collection("fees").add({
+   studentId:id,
+   studentName:student.fullName,
+   feeType:"Monthly Fee",
+   class:student.class,
+   month:monthLabel(month),
+   monthKey:month,
+   monthlyFee:rate,
+   amount:amount,
+   paidAmount:amount,
+   paymentDate:$("fDate").value,
+   paymentStatus:amount+alreadyPaid>=rate?"Paid":"Partial",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("fAmount").value="";
+  await loadAll();
+  notify("Payment saved successfully.");
+ }catch(e){notify("Payment save failed: "+e.message,true);}
 };
-$("addAttendance").onclick=async()=>{const id=$("aStudent").value,s=students.find(x=>x.id===id);if(!s)return notify("Choose a student.",true);try{await db.collection("attendance").add({studentId:id,studentName:s.fullName,class:s.class,date:$("aDate").value,status:$("aStatus").value,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await loadAll();notify("Attendance saved.")}catch(e){notify("Attendance save failed: "+e.message,true)}};
-$("addExam").onclick=async()=>{const id=$("eStudent").value,s=students.find(x=>x.id===id),total=Number($("eTotal").value),obt=Number($("eObtained").value);if(!s||!$("eSubject").value.trim()||total<=0||obt<0||obt>total)return notify("Check student, subject and marks.",true);try{await db.collection("examinations").add({studentId:id,studentName:s.fullName,class:s.class,subject:$("eSubject").value.trim(),totalMarks:total,obtainedMarks:obt,examDate:$("eDate").value,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await loadAll();notify("Examination result saved.")}catch(e){notify("Result save failed: "+e.message,true)}};
+
+async function editFee(id){
+ const f=fees.find(x=>x.id===id);
+ if(!f)return;
+ const oldAmount=Number(f.paidAmount??f.amount??0);
+ const amountText=prompt("Enter corrected payment amount:",String(oldAmount));
+ if(amountText===null)return;
+ const amount=Number(amountText);
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Enter a valid amount greater than zero.");
+  return;
+ }
+ const date=prompt("Payment date (YYYY-MM-DD):",f.paymentDate||today);
+ if(date===null)return;
+ const student=students.find(s=>s.id===f.studentId);
+ const rate=student?feeRate(student.class):Number(f.monthlyFee||0);
+ const otherPaid=monthPayments(f.monthKey||"")
+  .filter(x=>x.studentId===f.studentId&&x.id!==id)
+  .reduce((n,x)=>n+Number(x.paidAmount??x.amount??0),0);
+ if(rate&&otherPaid+amount>rate){
+  alert("The corrected payment exceeds the monthly fee balance.");
+  return;
+ }
+ try{
+  await db.collection("fees").doc(id).update({
+   amount:amount,paidAmount:amount,paymentDate:date,
+   paymentStatus:rate&&otherPaid+amount>=rate?"Paid":"Partial"
+  });
+  await loadAll();
+  alert("Payment updated successfully.");
+ }catch(e){alert("Update failed: "+e.message);}
+}
+
+async function deleteFee(id){
+ const f=fees.find(x=>x.id===id);
+ if(!f)return;
+ if(!confirm("Delete this payment record?"))return;
+ try{
+  await db.collection("fees").doc(id).delete();
+  await loadAll();
+  alert("Payment record deleted.");
+ }catch(e){alert("Delete failed: "+e.message);}
+}
+
+$("addAttendance").onclick=async()=>{
+ const id=$("aStudent").value;
+ const s=students.find(x=>x.id===id);
+ if(!s)return notify("Choose a student.",true);
+ try{
+  await db.collection("attendance").add({
+   studentId:id,studentName:s.fullName,class:s.class,
+   date:$("aDate").value,status:$("aStatus").value,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  await loadAll();
+  notify("Attendance saved.");
+ }catch(e){notify("Attendance save failed: "+e.message,true);}
+};
+
+$("addExam").onclick=async()=>{
+ const id=$("eStudent").value;
+ const s=students.find(x=>x.id===id);
+ const total=Number($("eTotal").value);
+ const obt=Number($("eObtained").value);
+ if(!s||!$("eSubject").value.trim()||total<=0||obt<0||obt>total){
+  return notify("Check student, subject and marks.",true);
+ }
+ try{
+  await db.collection("examinations").add({
+   studentId:id,studentName:s.fullName,class:s.class,
+   subject:$("eSubject").value.trim(),
+   totalMarks:total,obtainedMarks:obt,
+   examDate:$("eDate").value,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  await loadAll();
+  notify("Examination result saved.");
+ }catch(e){notify("Result save failed: "+e.message,true);}
+};
+
+$("printReport").onclick=()=>{
+ const month=$("reportMonth").value||currentMonth;
+ const content=$("fees").innerHTML;
+ const w=window.open("","_blank");
+ if(!w){alert("Allow pop-ups to print the report.");return;}
+ w.document.write(`<!doctype html><html><head><title>RSC Fee Report</title>
+ <style>body{font-family:Arial;padding:20px;color:#172033}
+ table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}
+ h2,h3{margin-top:20px}.muted{color:#555}</style></head><body>
+ <h2>Sindh Rising Star Coaching Center</h2>
+ <h3>Monthly Fee Report: ${esc(monthLabel(month))}</h3>
+ <p>Expected: ${esc($("expectedTotal").textContent)}</p>
+ <p>Collected: ${esc($("collectedTotal").textContent)}</p>
+ <p>Outstanding: ${esc($("outstandingTotal").textContent)}</p>
+ <h3>Student-wise Fee Status</h3>
+ <table>${$("monthlyRows").parentElement.innerHTML}</table>
+ </body></html>`);
+ w.document.close();
+ w.focus();
+ w.print();
+};
 </script>
-</body></html>
+</body>
+</html>
