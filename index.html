@@ -157,6 +157,7 @@ async function deleteStudent(id){
   } catch(e) {
     alert("Delete failed: " + e.message);
   }
+}
 function render(){
  $("studentCount").textContent=students.length;$("feeCount").textContent=fees.length;$("feeTotal").textContent=money(fees.reduce((n,x)=>n+Number(x.amount||x.paidAmount||0),0));
  const q=$("studentSearch").value.toLowerCase();
