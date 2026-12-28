@@ -40,7 +40,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="dashboard" class="panel view"><h2>Dashboard</h2><div class="stats"><div class="stat">Students<strong id="studentCount">0</strong></div><div class="stat">Fee entries<strong id="feeCount">0</strong></div><div class="stat">Payments recorded<strong id="feeTotal">Rs. 0</strong></div></div><p class="muted">Figures update from your Firebase records.</p></section>
 <section id="students" class="panel view hidden"><h2>Register student</h2>
 <div class="grid"><div><label>Student full name *</label><input id="sName"></div><div><label>Father's name *</label><input id="sFather"></div><div><label>Class *</label><select id="sClass"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></select></div><div><label>Admission date</label><input id="sDate" type="date"></div><div><label>Parent contact</label><input id="sPhone" type="tel"></div><div><label>Address</label><input id="sAddress"></div></div>
-<button id="addStudent" style="margin-top:14px">Save student</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row"><h2 style="margin:0">Student records</h2><input id="studentSearch" style="max-width:260px" placeholder="Search name or admission no."></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Father</th><th>Class</th><th>Phone</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
+<button id="addStudent" style="margin-top:14px">Save student</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row"><h2 style="margin:0">Student records</h2><input id="studentSearch" style="max-width:260px" placeholder="Search name or admission no."></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Father</th><th>Class</<th>Phone</th><th>Profile</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
+<section id="profileModal" class="panel hidden">
+<div class="row">
+<h2>Student Profile</h2>
+<button class="secondary" onclick="document.getElementById('profileModal').classList.add('hidden')">Close</button>
+</div>
+<div id="profileDetails"></div>
+</section>
 <section id="fees" class="panel view hidden"><h2>Record fee payment</h2><div class="grid"><div><label>Student *</label><select id="fStudent"></select></div><div><label>Fee type</label><select id="fType"><option>Admission Fee</option><option>Monthly Fee</option><option>Examination Fee</option><option>Other Fee</option></select></div><div><label>Payment period / note</label><input id="fPeriod" placeholder="e.g. December 2026"></div><div><label>Amount paid (PKR) *</label><input id="fAmount" type="number" min="1"></div><div><label>Payment date</label><input id="fDate" type="date"></div></div><button id="addFee" style="margin-top:14px">Save payment</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Type</th><th>Period</th><th>Amount</th><th>Date</th></tr></thead><tbody id="feeRows"></tbody></table></div></section>
 <section id="attendance" class="panel view hidden"><h2>Record attendance</h2><div class="grid"><div><label>Student *</label><select id="aStudent"></select></div><div><label>Date</label><input id="aDate" type="date"></div><div><label>Status</label><select id="aStatus"><option>Present</option><option>Absent</option><option>Late</option><option>Leave</option></select></div></div><button id="addAttendance" style="margin-top:14px">Save attendance</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></section>
 <section id="exams" class="panel view hidden"><h2>Record examination result</h2><div class="grid"><div><label>Student *</label><select id="eStudent"></select></div><div><label>Subject *</label><input id="eSubject" placeholder="Science"></div><div><label>Total marks</label><input id="eTotal" type="number" min="1"></div><div><label>Obtained marks</label><input id="eObtained" type="number" min="0"></div><div><label>Exam date</label><input id="eDate" type="date"></div></div><button id="addExam" style="margin-top:14px">Save result</button><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Date</th></tr></thead><tbody id="examRows"></tbody></table></div></section>
@@ -77,10 +84,24 @@ async function loadAll(){
  render();
 }
 function fillStudentSelect(id){$(id).innerHTML='<option value="">Choose student</option>'+students.map(s=>`<option value="${esc(s.id)}">${esc(s.admissionNo||"")} · ${esc(s.fullName||"")}</option>`).join("")}
+function viewProfile(id){
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+ $("profileDetails").innerHTML=`
+ <p><strong>Admission No:</strong> ${esc(s.admissionNo)}</p>
+ <p><strong>Student Name:</strong> ${esc(s.fullName)}</p>
+ <p><strong>Father's Name:</strong> ${esc(s.fatherName)}</p>
+ <p><strong>Class:</strong> ${esc(s.class)}</p>
+ <p><strong>Admission Date:</strong> ${esc(s.admissionDate)}</p>
+ <p><strong>Parent Contact:</strong> ${esc(s.phone)}</p>
+ <p><strong>Address:</strong> ${esc(s.address)}</p>
+ <p><strong>Status:</strong> ${esc(s.status)}</p>`;
+ $("profileModal").classList.remove("hidden");
+}
 function render(){
  $("studentCount").textContent=students.length;$("feeCount").textContent=fees.length;$("feeTotal").textContent=money(fees.reduce((n,x)=>n+Number(x.amount||x.paidAmount||0),0));
  const q=$("studentSearch").value.toLowerCase();
- $("studentRows").innerHTML=students.filter(s=>(s.fullName+" "+s.admissionNo+" "+s.fatherName).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.admissionNo)}</td><td>${esc(s.fullName)}</td><td>${esc(s.fatherName)}</td><td>${esc(s.class)}</td><td>${esc(s.phone)}</td></tr>`).join("");
+ $("studentRows").innerHTML=students.filter(s=>(s.fullName+" "+s.admissionNo+" "+s.fatherName).toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.admissionNo)}</td><td>${esc(s.fullName)}</td><td>${esc(s.fatherName)}</td><td>${esc(s.class)}</td><td>${esc(s.phone)}</td><td><button onclick="viewProfile('${s.id}')">View Profile</button></td></tr>`).join("");
  fillStudentSelect("fStudent");fillStudentSelect("aStudent");fillStudentSelect("eStudent");
  $("feeRows").innerHTML=fees.map(f=>`<tr><td>${esc(f.studentName||f.studentId)}</td><td>${esc(f.feeType)}</td><td>${esc(f.month||f.period)}</td><td>${money(f.amount||f.paidAmount)}</td><td>${esc(f.paymentDate||"")}</td></tr>`).join("");
  $("attendanceRows").innerHTML=attendance.map(a=>`<tr><td>${esc(a.studentName||a.studentId)}</td><td>${esc(a.date)}</td><td>${esc(a.status)}</td></tr>`).join("");
